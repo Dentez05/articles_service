@@ -1,0 +1,31 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+<div class="toolbar">
+  <h1>Статьи</h1>
+  <a class="btn" href="{% url 'articles:create' %}">Создать статью</a>
+</div>
+
+{% for article in articles %}
+  <article class="post-card">
+    <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:"j E Y" }}</time>
+    <h2><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h2>
+    <p class="byline">{{ article.author }}</p>
+    <p>{{ article.preview }}</p>
+    <p class="card-actions">
+      <a href="{{ article.get_absolute_url }}">Читать</a>
+      <a href="{% url 'articles:edit' article.pk %}">Редактировать</a>
+    </p>
+  </article>
+{% empty %}
+  <p class="empty">Пока нет ни одной статьи. <a href="{% url 'articles:create' %}">Создайте первую</a>.</p>
+{% endfor %}
+
+{% if is_paginated %}
+<nav class="pager" aria-label="Страницы">
+  {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Новее</a>{% else %}<span></span>{% endif %}
+  <span>Страница {{ page_obj.number }} из {{ paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Старее</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

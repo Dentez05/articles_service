@@ -1,0 +1,14 @@
+{% extends "articles/base.html" %}
+
+{% block title %}{{ article.title }} — Публикации{% endblock %}
+
+{% block content %}
+<a class="back" href="{% url 'articles:list' %}">Все статьи</a>
+<article class="post-full">
+  <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:"j E Y, H:i" }}</time>
+  <h1>{{ article.title }}</h1>
+  <p class="byline">{{ article.author }}{% if article.was_edited %} · изменено {{ article.updated_at|date:"j E Y, H:i" }}{% endif %}</p>
+  <div class="post-text">{{ article.text|linebreaks }}</div>
+  <p><a class="btn" href="{% url 'articles:edit' article.pk %}">Редактировать</a></p>
+</article>
+{% endblock %}

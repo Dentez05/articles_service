@@ -1,0 +1,22 @@
+{% extends "articles/base.html" %}
+
+{% block title %}{% if object %}Редактирование{% else %}Новая статья{% endif %} — Публикации{% endblock %}
+
+{% block content %}
+<h1>{% if object %}Редактирование статьи{% else %}Новая статья{% endif %}</h1>
+
+<form method="post" class="article-form" novalidate>
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+  {% endfor %}
+  <div class="actions">
+    <button type="submit" class="btn">{% if object %}Сохранить{% else %}Опубликовать{% endif %}</button>
+    <a href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'articles:list' %}{% endif %}">Отмена</a>
+  </div>
+</form>
+{% endblock %}

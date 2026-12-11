@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Публикации{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="{% url 'articles:list' %}">Публикации</a>
+    <nav aria-label="Основное меню">
+      <a href="{% url 'articles:list' %}" {% if request.resolver_match.url_name == 'list' %}aria-current="page"{% endif %}>Статьи</a>
+      <a href="{% url 'articles:create' %}" {% if request.resolver_match.url_name == 'create' %}aria-current="page"{% endif %}>Новая статья</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">Сервис публикаций на Django</footer>
+</body>
+</html>
